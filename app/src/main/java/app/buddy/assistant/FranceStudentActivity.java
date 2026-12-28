@@ -3,6 +3,7 @@ package app.buddy.assistant;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -28,6 +29,8 @@ public final class FranceStudentActivity extends Activity {
     private WebView web;
     private boolean saving;
     private String refused = "";
+    /** Times the account portal was left for the AI site by itself (a limit, so it can't loop). */
+    private int returns;
 
     private final Runnable watch = new Runnable() {
         @Override
@@ -54,17 +57,26 @@ public final class FranceStudentActivity extends Activity {
         paste.setText(R.string.fs_paste_key);
         paste.setOnClickListener(v -> paste());
         root.addView(paste);
+        Button back = new Button(this);
+        back.setText(R.string.fs_back_to_ai);
+        back.setOnClickListener(v -> web.loadUrl(FranceStudent.SITE + "/login"));
+        root.addView(back);
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
  s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+     public void onPageFinished(WebView view, String url) {
+         backFromPortal(view, url);
+     }
+        });
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
         root.addView(web, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
  setContentView(root);
-        web.loadUrl(FranceStudent.SITE);
+        web.loadUrl(FranceStudent.SITE + "/login");
     }
 
     @Override
@@ -83,6 +95,21 @@ public final class FranceStudentActivity extends Activity {
     protected void onDestroy() {
         web.destroy();
  super.onDestroy();
+    }
+
+    /**
+     * The AI site signs in with the France Student account (my.francestudent.org). That portal can keep the user in
+     * their client area once signed in instead of sending them back: then the AI site's sign-in is opened again.
+     */
+    private void backFromPortal(WebView view, String url) {
+        Uri u = Uri.parse(url);
+        if (!"my.francestudent.org".equals(u.getHost()) || returns >= 2 || String.valueOf(u.getPath()).contains("/oauth/")) return;
+ view.evaluateJavascript("!!document.querySelector('a[href*=\"logout.php\"]')", signedIn -> {
+     if ("true".equals(signedIn) && returns < 2) {
+  returns++;
+  view.loadUrl(FranceStudent.SITE + "/login");
+            }
+        });
     }
 
     /** The session cookie's value ("" when not signed in). A long one comes in pieces: name.0, name.1… */

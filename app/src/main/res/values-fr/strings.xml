@@ -3371,7 +3371,7 @@
     <!-- Before a date and the size Buddy had then: the last time it was measured. -->
     <string name="maint_read">Dernière vérification</string>
     <string name="fs_row">Les modèles de ton compte France Student (non officiel)</string>
-    <string name="fs_signin_hint">Connecte-toi à ton compte France Student. Ta session reste chiffrée sur ce téléphone. Client communautaire non officiel : respecte les conditions de la plateforme.</string>
+    <string name="fs_signin_hint">France Student IA se connecte avec ton compte France Student. 1. Touche « Continuer avec France Student ». 2. Connecte-toi (la page du compte peut nommer une autre appli). 3. Tu reviens ici et tes modèles IA se chargent. Client non officiel ; ta session reste chiffrée sur ce téléphone.</string>
     <string name="fs_paste_key">Coller la clé de session</string>
     <string name="fs_loading_models">Chargement de tes modèles…</string>
     <string name="fs_cost">Ton compte</string>
@@ -3382,4 +3382,5 @@
     <string name="onboarding_fs_connect">Connecter France Student</string>
     <string name="onboarding_fs_models">Choisir le modèle</string>
     <string name="onboarding_access_privacy_fs">Rien ne quitte le téléphone, sauf ce que Claude Code envoie à France Student AI pour te répondre. Envoyer, publier, acheter et supprimer demandent toujours ton accord.</string>
+    <string name="fs_back_to_ai">Retour à France Student IA</string>
 </resources>

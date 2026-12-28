@@ -3832,7 +3832,7 @@
     <!-- Before a date and the size Buddy had then: the last time it was measured. -->
     <string name="maint_read">Last check</string>
     <string name="fs_row">Your France Student account\'s models (unofficial)</string>
-    <string name="fs_signin_hint">Sign in to your France Student account. Your session stays encrypted on this phone. Unofficial community client: follow the platform\'s terms.</string>
+    <string name="fs_signin_hint">France Student AI signs in with your France Student account. 1. Tap “Sign in with France Student”. 2. Sign in (the account page may name another app). 3. You come back here and your AI models load. Unofficial client; your session stays encrypted on this phone.</string>
     <string name="fs_paste_key">Paste session key</string>
     <string name="fs_loading_models">Loading your models…</string>
     <string name="fs_cost">Your account</string>
@@ -3843,4 +3843,5 @@
     <string name="onboarding_fs_connect">Connect France Student</string>
     <string name="onboarding_fs_models">Choose the model</string>
     <string name="onboarding_access_privacy_fs">Nothing leaves the phone except what Claude Code sends to France Student AI to answer you. Sending, posting, buying and deleting always ask for your OK first.</string>
+    <string name="fs_back_to_ai">Back to France Student AI</string>
 </resources>
