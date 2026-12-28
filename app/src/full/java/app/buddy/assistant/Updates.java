@@ -38,8 +38,11 @@ import static app.buddy.assistant.Ui.*;
  * notification (Settings → Update notices), and the sheet that notification opens.
  */
 public final class Updates extends BroadcastReceiver {
+    /** This fork's repository: its releases are the only ones that update this app. */
+    private static final String FORK = "https://github.com/SatanMerde/buddy-android";
+
     /** For the agent (update_buddy), so English; the sheet shows R.string.update_failed_manual instead. */
-    static final String MANUAL = "You can also get it at " + "https://github.com/SatanMerde/buddy-android" + "/releases/latest (buddy.apk), or with Obtainium "
+    static final String MANUAL = "You can also get it at " + FORK + "/releases/latest (buddy.apk), or with Obtainium "
             + "for automatic updates (see " + REPO + "#updating).";
     private static final String API = "https://api.github.com/repos/SatanMerde/buddy-android/releases/latest";
     private static final String CHANNEL = "updates", ACTION_MUTE = "app.buddy.assistant.MUTE_UPDATES";
@@ -82,7 +85,7 @@ public final class Updates extends BroadcastReceiver {
         for (int i = 0; assets != null && i < assets.length(); i++) {
             JSONObject a = assets.getJSONObject(i);
             String url = a.optString("browser_download_url");
-            if ("buddy.apk".equals(a.optString("name")) && url.startsWith(REPO + "/releases/download/")) apk = url;
+            if ("buddy.apk".equals(a.optString("name")) && url.startsWith(FORK + "/releases/download/")) apk = url;
         }
         return new Release(rel.optString("tag_name").replaceFirst("^v", ""), rel.optString("body").trim(), apk);
     }
@@ -292,7 +295,7 @@ public final class Updates extends BroadcastReceiver {
                         update.setEnabled(true);
                         update.setText(R.string.update_action);
                     } else {
-                        Toast.makeText(a, a.getString(R.string.update_failed_manual, res, "https://github.com/SatanMerde/buddy-android" + "/releases/latest",
+                        Toast.makeText(a, a.getString(R.string.update_failed_manual, res, FORK + "/releases/latest",
                                 REPO + "#updating"), Toast.LENGTH_LONG).show();
                         update.setEnabled(true);
                         update.setText(R.string.update_action);

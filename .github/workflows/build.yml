@@ -218,7 +218,7 @@ jobs:
           cp "$WATCH_APK" dist/buddy-watch.apk # the fixed name, for the links to the newest version
 
       - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'ghorbelhamdi/buddy-android'
         env:
           GH_TOKEN: ${{ github.token }}
         # a release made by hand first (with its own notes) just gets the CI-built APKs attached
