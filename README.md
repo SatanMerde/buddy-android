@@ -1,3 +1,17 @@
+# Buddy FS : fork de Buddy avec France Student AI
+
+Fork de [ghorbelhamdi/buddy-android](https://github.com/ghorbelhamdi/buddy-android) (Apache-2.0) qui ajoute les modèles de
+ton compte France Student comme source pour Claude Code, au moyen de [FS-CLI](https://github.com/0xBlxck/fs-cli) (MIT).
+Projet non officiel, non affilié à France Student ni à Buddy : respecte les conditions d'utilisation de la plateforme.
+
+- S'installe à côté de l'app officielle (`app.buddy.francestudent`, ports distincts).
+- Réglages → Agents et modèles → Ajouter → **France Student AI** : connexion, puis choix du modèle dans le chat.
+- Limites : Claude Code uniquement ; le modèle agit dans le Linux de Buddy (fichiers et commandes). Le pilotage du
+  téléphone n'est pas garanti : FS-CLI n'annonce un serveur MCP que si tu le nommes (« avec le mcp phone ») et la
+  plateforme peut refuser. Gemini est écarté (texte seul). Quota France Student : 50 nouvelles conversations par jour.
+
+---
+
 <p align="center">
   <img src="docs/banner.png" alt="Buddy: Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot and Pi in a bubble on your Android phone" width="100%">
 </p>

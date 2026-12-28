@@ -3370,4 +3370,8 @@
     <string name="maint_gap">La dernière vérification est trop ancienne pour dire à quelle vitesse Buddy grossit.</string>
     <!-- Before a date and the size Buddy had then: the last time it was measured. -->
     <string name="maint_read">Dernière vérification</string>
+    <string name="fs_row">Les modèles de ton compte France Student (non officiel)</string>
+    <string name="fs_signin_hint">Connecte-toi à ton compte France Student. Ta session reste chiffrée sur ce téléphone. Client communautaire non officiel : respecte les conditions de la plateforme.</string>
+    <string name="fs_paste_key">Coller la clé de session</string>
+    <string name="fs_loading_models">Chargement de tes modèles…</string>
 </resources>

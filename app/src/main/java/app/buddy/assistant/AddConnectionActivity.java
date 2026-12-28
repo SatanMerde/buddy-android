@@ -275,6 +275,7 @@ public class AddConnectionActivity extends Screen implements Account.Listener, C
 
     /** An account the user already pays for: sign in with it, in the agent that runs on it. */
     private void plans() {
+ franceStudentRow();
         lead(getString(R.string.conn_plans_lead));
         LinearLayout g = group(this);
         body.addView(g, gap(14));
@@ -309,8 +310,16 @@ public class AddConnectionActivity extends Screen implements Account.Listener, C
     }
 
     /** Services billed by use: the ones Buddy knows the addresses of, by what they are, then any other address. */
+    private void franceStudentRow() {
+        LinearLayout g = section(FranceStudent.NAME);
+        Providers.P have = Providers.find(FranceStudent.ID);
+        serviceRow(g, FranceStudent.NAME, getString(R.string.fs_row), Account.nameOf("claude"), have,
+  v -> startActivity(new Intent(this, FranceStudentActivity.class)));
+    }
+
     private void keysTab() {
-        lead(getString(R.string.conn_keys_lead));
+ lead(getString(R.string.conn_keys_lead));
+        franceStudentRow();
         java.util.Set<String> listed = new java.util.HashSet<>();
         for (Object[] section : KEY_SECTIONS) {
             LinearLayout g = null;

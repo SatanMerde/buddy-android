@@ -266,6 +266,10 @@
 
         <!-- The authority follows the application id (FilesProvider.authority): two apps can't hold the same one, so
              Buddy Code installs beside the full Buddy. -->
+        <activity
+     android:name=".FranceStudentActivity"
+     android:exported="false" />
+
         <provider
             android:name=".FilesProvider"
             android:authorities="${applicationId}.files"

@@ -39,9 +39,9 @@ import static app.buddy.assistant.Ui.*;
  */
 public final class Updates extends BroadcastReceiver {
     /** For the agent (update_buddy), so English; the sheet shows R.string.update_failed_manual instead. */
-    static final String MANUAL = "You can also get it at " + REPO + "/releases/latest (buddy.apk), or with Obtainium "
+    static final String MANUAL = "You can also get it at " + "https://github.com/SatanMerde/buddy-android" + "/releases/latest (buddy.apk), or with Obtainium "
             + "for automatic updates (see " + REPO + "#updating).";
-    private static final String API = "https://api.github.com/repos/ghorbelhamdi/buddy-android/releases/latest";
+    private static final String API = "https://api.github.com/repos/SatanMerde/buddy-android/releases/latest";
     private static final String CHANNEL = "updates", ACTION_MUTE = "app.buddy.assistant.MUTE_UPDATES";
     private static final int ID = 3;
     private static final long DAY = 24 * 3600_000L;
@@ -292,7 +292,7 @@ public final class Updates extends BroadcastReceiver {
                         update.setEnabled(true);
                         update.setText(R.string.update_action);
                     } else {
-                        Toast.makeText(a, a.getString(R.string.update_failed_manual, res, REPO + "/releases/latest",
+                        Toast.makeText(a, a.getString(R.string.update_failed_manual, res, "https://github.com/SatanMerde/buddy-android" + "/releases/latest",
                                 REPO + "#updating"), Toast.LENGTH_LONG).show();
                         update.setEnabled(true);
                         update.setText(R.string.update_action);

@@ -51,7 +51,9 @@ final class Providers {
         boolean fits(String agent) {
             // models on this phone: OpenCode only, where their chats get lite mode (see Lite)
             if (OnPhone.ID.equals(id)) return "opencode".equals(agent);
-            if ("claude".equals(agent)) return !anthropic.isEmpty();
+            // France Student: through FS-CLI, which drives Claude Code only
+     if (FranceStudent.is(id)) return "claude".equals(agent);
+     if ("claude".equals(agent)) return !anthropic.isEmpty();
             // an OpenAI-style service is taken to have the Responses API (if not, the agent says so), except the ones
             // known to have none (see chatOnly)
             if ("codex".equals(agent)) return !openai.isEmpty() && !chatOnly();
@@ -288,6 +290,7 @@ final class Providers {
 
     /** The models at these addresses, with this key: straight from the app. */
     static JSONArray list(String key, String anthropic, String openai) throws Exception {
+        if (FranceStudent.API.equals(anthropic)) return FranceStudent.models(key);
         Exception first = null;
         if (!openai.isEmpty()) {
             try {
@@ -314,7 +317,8 @@ final class Providers {
      */
     static String[] check(String key, String anthropic, String openai) throws Exception {
         JSONArray models = list(key, anthropic, openai);
-        StringBuilder out = new StringBuilder();
+ if (FranceStudent.API.equals(anthropic)) return new String[]{"", "", ""}; // (the list is the check)
+ StringBuilder out = new StringBuilder();
         String better = "";
         boolean bad = false;
         if (!anthropic.isEmpty()) {

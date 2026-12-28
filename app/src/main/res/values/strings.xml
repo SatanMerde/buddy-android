@@ -5,7 +5,7 @@
      updates) in app/src/full/res/values/strings_full.xml, and Buddy Code's own wording of some of these is in
      app/src/play/res/values/strings_code.xml. -->
 <resources>
-    <string name="app_name" translatable="false">Buddy</string>
+    <string name="app_name" translatable="false">Buddy FS</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->
 
@@ -3831,4 +3831,8 @@
     <string name="maint_gap">The last check was too long ago to tell how fast Buddy grows.</string>
     <!-- Before a date and the size Buddy had then: the last time it was measured. -->
     <string name="maint_read">Last check</string>
+    <string name="fs_row">Your France Student account\'s models (unofficial)</string>
+    <string name="fs_signin_hint">Sign in to your France Student account. Your session stays encrypted on this phone. Unofficial community client: follow the platform\'s terms.</string>
+    <string name="fs_paste_key">Paste session key</string>
+    <string name="fs_loading_models">Loading your models…</string>
 </resources>

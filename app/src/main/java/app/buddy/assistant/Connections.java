@@ -276,6 +276,15 @@ final class Connections {
             out.put("answers", new JSONObject().put("ok", false).put("said", BuddyApp.str(R.string.conn_check_no_model)));
             return out;
         }
+        if (FranceStudent.is(p.id)) { // no plain /v1/messages there: the account's model list is the check
+     try {
+  FranceStudent.models(key);
+         out.put("answers", new JSONObject().put("ok", true).put("said", ""));
+     } catch (Exception e) {
+  out.put("answers", new JSONObject().put("ok", false).put("said", String.valueOf(e.getMessage())));
+     }
+     return out;
+ }
         String url = url(p, api);
         String[] a = post(url, key, "messages".equals(api), body(api, model, false, Relay.isOpenAi(url)).toString());
         boolean ok = a[0].startsWith("2");

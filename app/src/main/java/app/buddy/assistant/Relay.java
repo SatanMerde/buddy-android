@@ -391,6 +391,11 @@ final class Relay {
         Providers.P p = parts.length >= 2 ? Providers.find(parts[0]) : null;
         boolean anthropic = parts.length >= 2 && "a".equals(parts[1]);
         String base = p == null ? "" : anthropic ? p.anthropic : "o".equals(parts[1]) ? p.openai : "";
+        // FS-CLI's own requests to France Student (see FranceStudent), to its allowed paths only
+        if (p != null && FranceStudent.is(p.id)) {
+     boolean up = "fs".equals(parts[1]) && parts.length == 3 && FranceStudent.allowed("/" + parts[2]);
+     base = up ? FranceStudent.API : "";
+        }
         String key = p == null ? null : Secrets.get(c, Providers.secretName(p.id));
         if (p != null && p.off) { // the user switched this service off (on its screen): nothing goes to it
             if (body == null) drain(from, length);
@@ -404,6 +409,11 @@ final class Relay {
             return;
         }
         String rest = parts.length == 3 ? "/" + parts[2] : "";
+ if (FranceStudent.is(p.id) && "PATCH".equals(method)) { // (Android can't send it: only a chat's title)
+            if (body == null) drain(from, length);
+     error(out, 405, "invalid_request_error", "PATCH isn't supported");
+            return;
+        }
         if (OnPhone.ID.equals(p.id)) { // a model on this phone: Buddy runs it, started now if need be
             String model = "";
             String chat = McpServer.CALLER_CHAT.get();

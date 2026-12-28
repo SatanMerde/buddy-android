@@ -30,7 +30,8 @@ final class Helper {
             {"linux/buddy-hermes", "/root/bin/buddy-hermes", "755"}, // installs and runs Hermes (linked by Account.install)
             {"linux/buddy-hermes.py", "/root/bin/buddy-hermes.py", "644"},
             {"linux/buddy-update", "/root/bin/buddy-update", "700"}, // updates an npm agent beside the one in use (Account.update)
-            {"linux/buddy-progress", "/root/bin/buddy-progress", "700"}, // what an update has downloaded, of how much
+            {"linux/fs-relay.mjs", "/root/.buddy/fs-relay.mjs", "600"}, // FS-CLI's requests go through Relay
+     {"linux/buddy-progress", "/root/bin/buddy-progress", "700"}, // what an update has downloaded, of how much
             {"linux/profile.sh", "/etc/profile.d/buddy.sh", "644"},
             {"linux/arecord", "/usr/local/bin/arecord", "755"},
             {"linux/asound-cards", "/etc/buddy/asound-cards", "644"},
@@ -329,9 +330,27 @@ final class Helper {
                 }
             }, Integer.parseInt(f[2], 8));
         }
+        copyTree(c, "linux/fs-cli", "/root/.buddy/fs-cli");
         LinuxPath.folder(root, "root/.buddy/sessions");
         writePrompts(c); // (with the skill, which agents started outside Buddy's chats read too)
         syncedFor = BuildInfo.VERSION_CODE;
+    }
+
+    /** A folder of assets into Linux (FS-CLI, for France Student). */
+    private static void copyTree(Context c, String asset, String to) throws IOException {
+        String[] names = c.getAssets().list(asset);
+        if (names != null && names.length > 0) {
+     LinuxPath.folder(Linux.root(c), to.substring(1));
+     for (String n : names) copyTree(c, asset + "/" + n, to + "/" + n);
+            return;
+        }
+        LinuxPath.write(Linux.root(c), place(c, to), o -> {
+     try (InputStream in = c.getAssets().open(asset)) {
+  byte[] buf = new byte[8192];
+         int n;
+         while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
+     }
+        }, 0600);
     }
 
     private static final String AGENTS = "/root/.buddy/work/AGENTS.md";

@@ -1202,7 +1202,18 @@ run_claude() {
     win=$(svc_window)
     [ -n "$win" ] && keyenv+=(CLAUDE_CODE_MAX_CONTEXT_TOKENS="$win")
   fi
-  cd "$CWD" && BUDDY_NOTES_URL="$URL/notes" BUDDY_NOTES_TOKEN="$TOKEN" "${keyenv[@]}" claude "${args[@]}" 2>"$S/last-error.log"
+  local cmd=(claude)
+  # France Student: FS-CLI runs Claude Code behind its local gateway; its own requests go to Buddy's relay, which adds
+  # the session key (here it only gets Buddy's token)
+  if [ "$SVC" = francestudent ]; then
+    if ! command -v node >/dev/null && ! apk add --no-cache nodejs >"$S/last-error.log" 2>&1; then
+      event buddy_error "France Student needs Node.js, and installing it failed. Check the connection and send again."
+      return 1
+    fi
+    keyenv+=(FS_SESSION_TOKEN="$TOKEN" FS_RELAY="$URL/llm/$SVC/fs")
+    cmd=(node --import "$HOME/.buddy/fs-relay.mjs" "$HOME/.buddy/fs-cli/main.js" claude --fs-historique commun)
+  fi
+  cd "$CWD" && BUDDY_NOTES_URL="$URL/notes" BUDDY_NOTES_TOKEN="$TOKEN" "${keyenv[@]}" "${cmd[@]}" "${args[@]}" 2>"$S/last-error.log"
 }
 
 # Its thinking blocks go on as they are (the chat shows them folded). Of the pieces each message comes in
