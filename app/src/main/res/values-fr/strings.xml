@@ -3374,4 +3374,5 @@
     <string name="fs_signin_hint">Connecte-toi à ton compte France Student. Ta session reste chiffrée sur ce téléphone. Client communautaire non officiel : respecte les conditions de la plateforme.</string>
     <string name="fs_paste_key">Coller la clé de session</string>
     <string name="fs_loading_models">Chargement de tes modèles…</string>
+    <string name="fs_cost">Ton compte</string>
 </resources>

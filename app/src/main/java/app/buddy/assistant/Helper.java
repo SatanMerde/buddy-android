@@ -333,6 +333,7 @@ final class Helper {
         copyTree(c, "linux/fs-cli", "/root/.buddy/fs-cli");
         LinuxPath.folder(root, "root/.buddy/sessions");
         writePrompts(c); // (with the skill, which agents started outside Buddy's chats read too)
+        Providers.rewrite(c); // (a service saved before Linux was installed gets its file there now)
         syncedFor = BuildInfo.VERSION_CODE;
     }
 

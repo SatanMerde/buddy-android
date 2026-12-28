@@ -3835,4 +3835,5 @@
     <string name="fs_signin_hint">Sign in to your France Student account. Your session stays encrypted on this phone. Unofficial community client: follow the platform\'s terms.</string>
     <string name="fs_paste_key">Paste session key</string>
     <string name="fs_loading_models">Loading your models…</string>
+    <string name="fs_cost">Your account</string>
 </resources>

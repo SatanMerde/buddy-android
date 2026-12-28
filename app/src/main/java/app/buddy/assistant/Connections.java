@@ -153,6 +153,7 @@ final class Connections {
      * pickers offer only its free models (OpenRouter's ":free"), else "Pay per use".
      */
     static String cost(Context c, Providers.P p) {
+        if (FranceStudent.is(p.id)) return c.getString(R.string.fs_cost);
         if (p.local()) return c.getString(R.string.agents_cost_private);
         boolean freeOnly = !p.shown.isEmpty();
         for (String m : p.shown) freeOnly &= m.endsWith(":free");
