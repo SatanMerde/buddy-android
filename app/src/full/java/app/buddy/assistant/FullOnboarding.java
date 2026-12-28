@@ -40,7 +40,8 @@ final class FullOnboarding {
                 a.getString(ok ? R.string.onboarding_access_done : R.string.onboarding_access_text), ok);
         if (!ok) {
             String agents = Prefs.agents(a);
-            a.note(Prefs.localSetup(a) ? a.getString(R.string.onboarding_access_privacy_local)
+            a.note(Prefs.fsSetup(a) && "claude".equals(agents) ? a.getString(R.string.onboarding_access_privacy_fs)
+      : Prefs.localSetup(a) ? a.getString(R.string.onboarding_access_privacy_local)
                     : "opencode".equals(agents) ? a.getString(R.string.onboarding_access_privacy_opencode, a.agentNames())
                     : "both".equals(agents) ? a.getString(R.string.onboarding_access_privacy_both)
                     : a.getString(R.string.onboarding_access_privacy, a.agentNames(),

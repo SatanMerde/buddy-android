@@ -17,11 +17,14 @@ Android 11 ou plus récent, téléphone 64 bits (arm64)
 1. Télécharge `buddy.apk` et ouvre-le. Autorise l'installation depuis le navigateur si Android le demande.
 2. L'app s'appelle **Buddy FS** (`app.buddy.francestudent`). Elle s'installe **à côté** de Buddy officiel, sans le
    remplacer. Les discussions et connexions des deux apps sont séparées.
-3. Ouvre Buddy FS, choisis **Claude Code** et laisse l'installation se terminer.
+3. Ouvre Buddy FS, choisis **France Student AI** dans « quel abonnement as-tu ? », installe Claude Code puis touche
+   **Connecter France Student**.
 4. Accessibilité grisée (« Paramètre restreint ») ? **Infos sur l'application → ⋮ → Autoriser les paramètres restreints**.
    Tu peux aussi continuer avec la discussion seule.
 
 ## Brancher France Student AI
+
+Si tu ne l'as pas fait au premier lancement :
 
 1. **Réglages → Agents et modèles → Ajouter une connexion → Plans → France Student AI**.
 2. Connecte-toi à ton compte (ou colle ta clé).

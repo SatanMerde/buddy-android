@@ -3836,4 +3836,11 @@
     <string name="fs_paste_key">Paste session key</string>
     <string name="fs_loading_models">Loading your models…</string>
     <string name="fs_cost">Your account</string>
+    <string name="onboarding_brain_fs">Your France Student account, in Claude Code</string>
+    <string name="onboarding_fs_text">Connect your France Student account. No Claude subscription needed.</string>
+    <string name="onboarding_fs_none">not connected</string>
+    <string name="onboarding_fs_connected">connected</string>
+    <string name="onboarding_fs_connect">Connect France Student</string>
+    <string name="onboarding_fs_models">Choose the model</string>
+    <string name="onboarding_access_privacy_fs">Nothing leaves the phone except what Claude Code sends to France Student AI to answer you. Sending, posting, buying and deleting always ask for your OK first.</string>
 </resources>

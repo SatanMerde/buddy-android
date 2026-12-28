@@ -3375,4 +3375,11 @@
     <string name="fs_paste_key">Coller la clé de session</string>
     <string name="fs_loading_models">Chargement de tes modèles…</string>
     <string name="fs_cost">Ton compte</string>
+    <string name="onboarding_brain_fs">Ton compte France Student, dans Claude Code</string>
+    <string name="onboarding_fs_text">Connecte ton compte France Student. Pas besoin d\'abonnement Claude.</string>
+    <string name="onboarding_fs_none">non connecté</string>
+    <string name="onboarding_fs_connected">connecté</string>
+    <string name="onboarding_fs_connect">Connecter France Student</string>
+    <string name="onboarding_fs_models">Choisir le modèle</string>
+    <string name="onboarding_access_privacy_fs">Rien ne quitte le téléphone, sauf ce que Claude Code envoie à France Student AI pour te répondre. Envoyer, publier, acheter et supprimer demandent toujours ton accord.</string>
 </resources>

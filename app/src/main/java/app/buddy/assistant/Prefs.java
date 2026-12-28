@@ -652,6 +652,15 @@ final class Prefs {
      * The first-run guide's "Local model" choice: OpenCode with a model server of the user's own. The guide then asks
      * for the server too, and the server becomes what OpenCode's chats use by default.
      */
+    /** The first run's choice was France Student AI (Claude Code with that account's models). */
+    static boolean fsSetup(Context c) {
+ return sp(c).getBoolean("fs_setup", false);
+    }
+
+    static void setFsSetup(Context c, boolean on) {
+        sp(c).edit().putBoolean("fs_setup", on).apply();
+    }
+
     static boolean localSetup(Context c) {
         return sp(c).getBoolean("local_setup", false);
     }

@@ -151,7 +151,8 @@ public class OnboardingActivity extends Screen implements Account.Listener {
                 return SetupState.accessibilityEnabled(c);
             case AGENTS:
                 for (String a : wanted(c)) if (!SetupState.signedIn(c, a)) return false;
-                return !Prefs.localSetup(c) || localServer() != null; // "Local model": its server too
+                if (Prefs.fsSetup(c) && Providers.find(FranceStudent.ID) == null) return false; // its account too
+  return !Prefs.localSetup(c) || localServer() != null; // "Local model": its server too
             case BACKGROUND:
                 return SetupState.batteryOk(c);
             default:
@@ -320,7 +321,8 @@ public class OnboardingActivity extends Screen implements Account.Listener {
         body.addView(title);
         body.addView(text(this, getString(R.string.onboarding_plan_text), 15, TEXT2));
         String[][] opts = {
-                {"claude", "Claude Code", getString(R.string.onboarding_plan_claude)},
+  {FranceStudent.ID, FranceStudent.NAME, getString(R.string.onboarding_brain_fs)},
+  {"claude", "Claude Code", getString(R.string.onboarding_plan_claude)},
                 {"codex", "Codex", "ChatGPT"},
                 {"opencode", "OpenCode", getString(R.string.onboarding_plan_opencode)},
                 {"agy", "Antigravity", getString(R.string.onboarding_brain_agy)},
@@ -334,9 +336,10 @@ public class OnboardingActivity extends Screen implements Account.Listener {
                 // a model server of your own, driven by OpenCode (it needs no account)
                 {"local", getString(R.string.onboarding_brain_local_title), getString(R.string.onboarding_brain_local)},
         };
-        final int first = 3;
+        final int first = 4;
         String cur = Prefs.agents(this);
         if (Prefs.localSetup(this) && "opencode".equals(cur)) cur = "local";
+ if (Prefs.fsSetup(this) && "claude".equals(cur)) cur = FranceStudent.ID;
         String name = opts[0][1];
         java.util.List<String> more = new java.util.ArrayList<>();
         for (int i = 0; i < opts.length; i++) {
@@ -406,7 +409,7 @@ public class OnboardingActivity extends Screen implements Account.Listener {
             r.addView(icon(this, R.drawable.ms_terminal, ACCENT_TEXT, 28),
                     new LinearLayout.LayoutParams(dp(this, 40), dp(this, 40)));
         } else {
-            r.addView(agentTile(this, o[0]));
+     r.addView(agentTile(this, FranceStudent.is(o[0]) ? "claude" : o[0]));
         }
         LinearLayout t = column(this);
         t.setPaddingRelative(dp(this, 14), 0, dp(this, 8), 0);
@@ -427,8 +430,9 @@ public class OnboardingActivity extends Screen implements Account.Listener {
         r.addView(radio(on));
         r.setSelected(on);
         r.setOnClickListener(v -> {
-            Prefs.setLocalSetup(this, local);
-            Prefs.setAgents(this, local ? "opencode" : o[0]);
+                   Prefs.setLocalSetup(this, local);
+     Prefs.setFsSetup(this, FranceStudent.is(o[0]));
+            Prefs.setAgents(this, local ? "opencode" : FranceStudent.is(o[0]) ? "claude" : o[0]);
             Prefs.setBackend(this, local ? "opencode" : Account.known(o[0]) ? o[0] : "claude");
             render();
         });
@@ -479,7 +483,8 @@ public class OnboardingActivity extends Screen implements Account.Listener {
                 card.addView(new UpdateSheet.Status(this, acc, null), sp);
             } else if (!signed) {
                 TextView how = text(this, acc.step == Account.Step.ERROR ? acc.detail
-                        : installed ? getString(acc.claude() ? R.string.onboarding_agent_sign_in_claude : acc.opencode()
+   : installed && Prefs.fsSetup(this) ? getString(R.string.onboarding_fs_text)
+          : installed ? getString(acc.claude() ? R.string.onboarding_agent_sign_in_claude : acc.opencode()
                         ? R.string.onboarding_agent_checking_opencode : acc.agy() ? R.string.onboarding_agent_sign_in_agy
                         : acc.grok() ? R.string.onboarding_agent_sign_in_grok
                         : acc.copilot() ? R.string.onboarding_agent_sign_in_copilot
@@ -500,7 +505,7 @@ public class OnboardingActivity extends Screen implements Account.Listener {
                         acc.step == Account.Step.ERROR ? ERR : MUTED);
                 how.setPaddingRelative(0, dp(this, 10), 0, dp(this, 10));
                 card.addView(how);
-                if (!(installed && acc.opencode())) {
+                if (!(installed && (acc.opencode() || Prefs.fsSetup(this)))) { // (France Student: its card below)
                     Button b = button(this, installed ? getString(acc.claude() ? R.string.onboarding_sign_in_claude
                             : acc.agy() ? R.string.onboarding_sign_in_google : acc.grok() ? R.string.onboarding_sign_in_grok
                             : acc.copilot() ? R.string.signin_with_github : acc.pi() || acc.hermes() ? R.string.signin_connect_provider
@@ -520,11 +525,39 @@ public class OnboardingActivity extends Screen implements Account.Listener {
             body.addView(card, p);
         }
         if (Prefs.localSetup(this)) localServerCard();
+ if (Prefs.fsSetup(this)) franceStudentCard();
         if (!ok) {
             if (toInstall) note(getString(R.string.onboarding_agents_wifi));
             stuck(getString(R.string.onboarding_stuck_sign_in_q), getString(R.string.onboarding_stuck_sign_in_a),
                     toInstall ? getString(R.string.onboarding_stuck_install_q) : null, getString(R.string.onboarding_stuck_install_a));
         }
+    }
+
+    /** "France Student AI": the account Claude Code takes its models from, instead of a Claude sign-in. */
+    private void franceStudentCard() {
+ Providers.P p = Providers.find(FranceStudent.ID);
+        LinearLayout card = column(this);
+        card.setPaddingRelative(dp(this, 16), dp(this, 14), dp(this, 16), dp(this, 14));
+        card.setBackground(rounded(this, CARD, 16));
+        LinearLayout r = row(this);
+        LinearLayout t = column(this);
+        t.addView(title(this, FranceStudent.NAME, 15));
+        t.addView(single(monoText(this, getString(p == null ? R.string.onboarding_fs_none : R.string.onboarding_fs_connected),
+         12, p == null ? MUTED : OK)));
+        r.addView(t, weight1());
+        if (p != null) r.addView(icon(this, R.drawable.ms_check, OK, 22));
+        card.addView(r, full());
+ TextView how = text(this, getString(R.string.onboarding_fs_text), 14, MUTED);
+        how.setPaddingRelative(0, dp(this, 10), 0, dp(this, 10));
+ card.addView(how);
+ Button b = button(this, getString(p == null ? R.string.onboarding_fs_connect : R.string.onboarding_fs_models),
+         p == null && SetupState.installed(this, "claude"));
+        b.setOnClickListener(v -> startActivity(p == null ? new Intent(this, FranceStudentActivity.class)
+         : new Intent(this, ConnectionActivity.class).putExtra("id", p.id)));
+        card.addView(b, wrap());
+ LinearLayout.LayoutParams lp = full();
+ lp.topMargin = dp(this, 12);
+        body.addView(card, lp);
     }
 
     /** "Local model": the user's own server, added in the sheet every service is (the guide goes on once it's saved). */
@@ -609,6 +642,7 @@ public class OnboardingActivity extends Screen implements Account.Listener {
         if (s == BACKGROUND) return SetupState.step(3);
         for (String a : wanted(this)) if (!SetupState.installed(this, a)) return SetupState.step(1);
         for (String a : wanted(this)) if (!SetupState.signedIn(this, a)) return SetupState.step(2);
+        if (Prefs.fsSetup(this)) return FranceStudent.NAME;
         return getString(R.string.onboarding_local_server_title); // ("Local model" without its server)
     }
 
